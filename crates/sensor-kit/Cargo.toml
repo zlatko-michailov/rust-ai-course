@@ -1,0 +1,18 @@
+[package]
+name = "rust-ai-course-sensor"
+version = "0.1.0"
+edition = "2024"
+description = "Sensor records and baseline evaluation for the Rust AI course"
+readme = "README.md"
+include = ["/src/**", "/tests/**", "/examples/**", "/README.md"]
+publish = false
+
+[features]
+csv = ["dep:csv"]
+
+[dependencies]
+csv = { version = "1.4", optional = true }
+
+[[example]]
+name = "read_csv"
+required-features = ["csv"]

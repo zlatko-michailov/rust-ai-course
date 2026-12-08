@@ -1,0 +1,3 @@
+[workspace]
+members = ["apps/sensor-cli", "crates/sensor-kit", "crates/sensor-ai"]
+resolver = "3"

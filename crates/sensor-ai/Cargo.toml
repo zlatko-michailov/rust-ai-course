@@ -1,0 +1,39 @@
+[package]
+name = "sensor-ai"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[features]
+training = ["dep:candle-core", "dep:candle-nn"]
+
+[dependencies]
+rust-ai-course-sensor = { path = "../sensor-kit", features = ["csv"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+candle-core = { version = "=0.9.2", optional = true }
+candle-nn = { version = "=0.9.2", optional = true }
+
+[[example]]
+name = "candle_line"
+required-features = ["training"]
+
+[[example]]
+name = "train_regression"
+required-features = ["training"]
+
+[[example]]
+name = "regression_errors"
+required-features = ["training"]
+
+[[example]]
+name = "compare_alerts"
+required-features = ["training"]
+
+[[example]]
+name = "choose_threshold"
+required-features = ["training"]
+
+[[bin]]
+name = "train_alerts"
+required-features = ["training"]
